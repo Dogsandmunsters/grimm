@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Grimm prototype</title>
+<meta name="claude:search" content="Grimm, a playable prototype of a real-time strategy and role-playing hybrid set in European folktale. You run a clan of four Heroes and their Elders, assign the council, muster companies of three for quests, build up a walled clanhouse, and deal with thorns, skeletons, a rival clan and a stolen sun over three chapters. It looks like a Victorian toy theatre in isometric 3D. Also: RTS, CRPG, clan management game, fairy tale strategy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Vollkorn:wght@400;600;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="titled">
+<canvas id="gl" aria-label="The board"></canvas>
+<canvas id="ov"></canvas>
+
+<div id="hud">
+  <header id="top">
+    <h1>Grimm</h1><span id="chap"></span>
+    <dl><div title="Gold, from trade and prospecting"><dt>Gold</dt><dd id="gold">0</dd><small id="inc"></small></div><div title="Favour with the One King"><dt>Favour</dt><dd id="favour">0</dd></div><div title="Clansmen"><dt>Clansmen</dt><dd id="folk">0</dd></div></dl>
+    <nav>
+      <button id="bquests" class="narrow">Quests</button>
+      <button id="bbuild">Build</button><button id="bking">The King</button><button id="bnotes">Notes</button>
+      <button id="bsound" aria-pressed="true">Sound on</button><button id="bspeed" title="Speed">1×</button><button id="bpause" title="Space">Pause</button><claude-share></claude-share>
+    </nav>
+  </header>
+  <div id="left"><aside id="council" aria-label="The council"></aside><div id="feed" role="log" aria-live="polite"></div></div>
+  <aside id="quests" aria-label="Quests"></aside>
+  <canvas id="mini" width="256" height="208" aria-label="Map"></canvas>
+  <div id="worlds" hidden><button id="wl">The Land</button><button id="wa">The Afterlife</button></div>
+  <div id="notice" hidden></div>
+  <div id="hint" hidden></div>
+  <footer id="company"></footer>
+</div>
+
+<div id="modal" hidden></div>
+
+<main id="title">
+  <div class="pelmet"></div><div class="curtain l"></div><div class="curtain r"></div>
+  <div class="bill">
+    <h1>Grimm</h1>
+    <p>A clan of heroes, a council of elders, and a land that goes to pieces when you turn your back on it. A playable prototype, after the outline by Dave Morris.</p>
+    <div class="starts" id="starts" hidden>
+      <button class="btn go big" id="s1">Begin: The Forest of Thorns</button>
+      <button class="btn" id="cont" hidden>Continue the saved game</button>
+      <button class="btn" id="s2">Skip to chapter two: The Bones</button>
+      <button class="btn" id="s3">Skip to chapter three: The Stolen Sun</button>
+    </div>
+    <p id="loading">Cutting out the figures…</p>
+    <small>Made for a mouse, a keyboard and sound.</small>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="board.js"></script>
+<script src="sim.js"></script>
+<script src="quests.js"></script>
+<script src="ui.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
